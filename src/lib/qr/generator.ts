@@ -47,7 +47,7 @@ export async function generateStyledQr(input: GenerateStyledQrInput): Promise<St
       color: input.options.darkColor,
     },
     backgroundOptions: {
-      color: input.options.lightColor,
+      color: input.options.transparentBackground ? 'transparent' : input.options.lightColor,
     },
     imageOptions: {
       imageSize: input.options.logoScale,

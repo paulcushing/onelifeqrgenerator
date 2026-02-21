@@ -64,9 +64,11 @@ export type QrRenderOptions = {
   cornerDotStyle: QrCornerDotStyle;
   darkColor: string;
   lightColor: string;
+  transparentBackground: boolean;
   useDotGradient: boolean;
   gradientStart: string;
   gradientEnd: string;
+  logoColor: string;
 };
 
 const BASE_OPTIONS: QrRenderOptions = {
@@ -79,9 +81,11 @@ const BASE_OPTIONS: QrRenderOptions = {
   cornerDotStyle: 'dot',
   darkColor: '#102a23',
   lightColor: '#ffffff',
+  transparentBackground: false,
   useDotGradient: false,
   gradientStart: '#0f766e',
   gradientEnd: '#0f172a',
+  logoColor: '#000000',
 };
 
 const PRESET_OVERRIDES: Record<QrStylePreset, Partial<QrRenderOptions>> = {
@@ -91,7 +95,9 @@ const PRESET_OVERRIDES: Record<QrStylePreset, Partial<QrRenderOptions>> = {
     cornerDotStyle: 'dot',
     darkColor: '#102a23',
     lightColor: '#ffffff',
+    transparentBackground: false,
     useDotGradient: false,
+    logoColor: '#000000',
   },
   rounded: {
     dotStyle: 'rounded',
@@ -99,7 +105,9 @@ const PRESET_OVERRIDES: Record<QrStylePreset, Partial<QrRenderOptions>> = {
     cornerDotStyle: 'rounded',
     darkColor: '#14532d',
     lightColor: '#f8fafc',
+    transparentBackground: false,
     useDotGradient: false,
+    logoColor: '#14532d',
   },
   bold: {
     dotStyle: 'classy-rounded',
@@ -107,10 +115,12 @@ const PRESET_OVERRIDES: Record<QrStylePreset, Partial<QrRenderOptions>> = {
     cornerDotStyle: 'classy',
     darkColor: '#0f172a',
     lightColor: '#f8fafc',
+    transparentBackground: false,
     useDotGradient: true,
     gradientStart: '#0f766e',
     gradientEnd: '#0f172a',
     logoScale: 0.18,
+    logoColor: '#0f172a',
   },
 };
 
@@ -142,6 +152,10 @@ export function buildQrRenderOptions(
 
   if (options.useDotGradient && (!isHexColor(options.gradientStart) || !isHexColor(options.gradientEnd))) {
     throw new Error('Gradient colors must be valid hex colors.');
+  }
+
+  if (!isHexColor(options.logoColor)) {
+    throw new Error('Logo color must be a valid hex color.');
   }
 
   return options;

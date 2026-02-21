@@ -56,7 +56,7 @@ export function validateAllowedDomainUrl(
   if (!isAllowedDomainUrl(input)) {
     return {
       ok: false,
-      error: 'This domain is not in the approved allowlist.',
+      error: 'This domain is not in the approved list.',
     };
   }
 

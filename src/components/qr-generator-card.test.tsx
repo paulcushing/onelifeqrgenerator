@@ -27,10 +27,24 @@ describe('QrGeneratorCard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Generate QR' }));
 
     await waitFor(() => {
-      expect(screen.getByText('This domain is not in the approved allowlist.')).toBeInTheDocument();
+      expect(screen.getByText(/This domain is not in the approved/i)).toBeInTheDocument();
     });
 
     expect(mockGenerateStyledQr).not.toHaveBeenCalled();
+  });
+
+  it('disables jpg download and shows message when transparency is enabled', () => {
+    render(<QrGeneratorCard />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show Advanced' }));
+    fireEvent.click(screen.getByLabelText('Transparent background (PNG only)'));
+
+    const jpgButton = screen.getByRole('button', { name: 'Download JPG' });
+    expect(jpgButton).toBeDisabled();
+    expect(jpgButton.closest('span')).toHaveAttribute(
+      'title',
+      "saving as a jpg isn't supported with transparency.",
+    );
   });
 
   it('generates preview and enables downloads', async () => {

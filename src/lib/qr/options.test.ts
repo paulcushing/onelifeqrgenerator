@@ -14,9 +14,11 @@ describe('qr options builder', () => {
       cornerDotStyle: 'dot',
       darkColor: '#102a23',
       lightColor: '#ffffff',
+      transparentBackground: false,
       useDotGradient: false,
       gradientStart: '#0f766e',
       gradientEnd: '#0f172a',
+      logoColor: '#000000',
     });
   });
 
@@ -34,6 +36,7 @@ describe('qr options builder', () => {
       dotStyle: 'classy-rounded',
       useDotGradient: true,
       darkColor: '#0f172a',
+      logoColor: '#0f172a',
     });
   });
 
@@ -45,5 +48,6 @@ describe('qr options builder', () => {
 
   it('throws for invalid colors', () => {
     expect(() => buildQrRenderOptions({ darkColor: 'red' })).toThrow('QR colors must be valid hex colors.');
+    expect(() => buildQrRenderOptions({ logoColor: 'red' })).toThrow('Logo color must be a valid hex color.');
   });
 });
