@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk, Source_Code_Pro } from 'next/font/google';
 
+import { SiteShell } from '@/components/site-shell';
 import './globals.css';
 
 const sans = Space_Grotesk({
@@ -14,8 +15,8 @@ const mono = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: 'OneLife QR Codes',
-  description: 'Generate branded OneLife QR codes as PNG or JPG downloads.',
+  title: 'OneLife Tools',
+  description: 'A collection of branded tools for the OneLife team.',
 };
 
 export default function RootLayout({
@@ -25,7 +26,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${sans.variable} ${mono.variable} antialiased`}>{children}</body>
+      <body className={`${sans.variable} ${mono.variable} antialiased`}>
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }
